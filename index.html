@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>User Management App</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 p-10">
+
+<div class="max-w-7xl mx-auto">
+
+<h1 class="text-3xl font-bold mb-6 text-center">
+User Management System
+</h1>
+
+<!-- Search -->
+<input id="searchInput"
+class="border p-2 w-full mb-6"
+placeholder="Search users by name..."/>
+
+
+<!-- Add User Form -->
+
+<div class="bg-white p-6 rounded shadow mb-8">
+
+<h2 class="text-xl font-bold mb-4">Add New User</h2>
+
+<form id="userForm" class="grid grid-cols-2 gap-4">
+
+<input type="text" id="firstName" placeholder="First Name" class="border p-2" required>
+
+<input type="text" id="lastName" placeholder="Last Name" class="border p-2" required>
+
+<input type="email" id="email" placeholder="Email" class="border p-2" required>
+
+<input type="text" id="phone" placeholder="Phone" class="border p-2" required>
+
+<button class="bg-green-500 text-white p-2 rounded col-span-2">
+Add User
+</button>
+
+</form>
+
+</div>
+
+<!-- Loading -->
+
+<div id="loading" class="text-center hidden text-lg">
+Loading users...
+</div>
+
+
+<!-- Users Table -->
+
+<table class="w-full bg-white shadow rounded">
+
+<thead class="bg-gray-200">
+
+<tr>
+
+<th class="p-3">ID</th>
+<th class="p-3">First Name</th>
+<th class="p-3">Last Name</th>
+<th class="p-3">Email</th>
+<th class="p-3">Phone</th>
+<th class="p-3">Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody id="userTable"></tbody>
+
+</table>
+
+
+</div>
+
+
+<!-- Edit Modal -->
+
+<div id="editModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center">
+
+<div class="bg-white p-6 rounded w-96">
+
+<h2 class="text-xl font-bold mb-4">Edit User</h2>
+
+<input id="editFirstName" class="border p-2 w-full mb-3">
+<input id="editLastName" class="border p-2 w-full mb-3">
+<input id="editEmail" class="border p-2 w-full mb-3">
+<input id="editPhone" class="border p-2 w-full mb-3">
+
+<button id="updateBtn" class="bg-green-500 text-white p-2 w-full mb-2">
+Update
+</button>
+
+<button id="closeModal" class="bg-gray-400 text-white p-2 w-full">
+Cancel
+</button>
+
+</div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
